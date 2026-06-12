@@ -7,6 +7,7 @@ declare global {
     interface Window {
         dataLayer: any[];
         gtag: (...args: any[]) => void;
+        perret?: { audit(): string };
     }
 }
 
@@ -251,7 +252,6 @@ function setup(): void {
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!mediaQuery.matches) {
-        carouselContainer.classList.add("is-entering");
         carouselContainer.addEventListener("animationend", (e: AnimationEvent) => {
             if (e.animationName === "carousel-container-enter" && e.target === carouselContainer) {
                 carouselContainer.classList.remove("is-entering");
@@ -856,7 +856,34 @@ function initGoogleAnalytics(): void {
     document.head.appendChild(script);
 }
 
-afterEntranceAnimations(initGoogleAnalytics);
+
+afterEntranceAnimations(() => {
+    initGoogleAnalytics();
+
+    const badge = 'background:#222;color:#ebebeb;padding:2px 6px;border-radius:3px;font-weight:700';
+    console.log('%cInspection noted.%c Hand-coded.', badge, 'color:inherit');
+    console.log('%cperret.audit()%c for the unofficial report.', badge, 'color:inherit');
+   
+    let auditReportPrinted = false;
+    window.perret = {
+        audit(): string {
+            if (auditReportPrinted) {
+                return 'Audit already on file.';
+            }
+            auditReportPrinted = true;
+            console.groupCollapsed('Lighthouse (unverified)');
+            console.table({ Performance: 100, Accessibility: 100, 'Best Practices': 100, SEO: 100, Morale: 100, Sleep: '🤤' });
+            console.log('Methodology: trust.');
+            const achieve = 'background:#b8860b;color:#000;padding:3px 8px;font-weight:900;letter-spacing:.05em';
+            console.log('%c NEW ACHIEVEMENT!', achieve);
+            console.log('%c Console Goblin ', achieve);
+            console.log('You opened DevTools without a quest marker. The System notes your curiosity.');
+            console.log('Reward: Unofficial audit privileges. +0 XP. Morale already maxed.');
+            console.groupEnd();
+            return 'Report printed above.';
+        },
+    };
+});
 
 // Required to make this file a module so dynamic import() works against
 // the other module chunks (art.js / tea.js).

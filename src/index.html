@@ -18,7 +18,6 @@
     <link rel="icon" type="image/png" href="img/favicon.png" />
     <link rel="apple-touch-icon" href="img/favicon.png" />
     <link rel="canonical" href="https://www.ericperret.org" />
-    <script>{const _p=location.pathname;if(_p==='/art'||_p==='/photos'||_p==='/tea'){document.querySelector('link[rel="canonical"]').href='https://www.ericperret.org'+_p;}if(_p==='/art'||_p==='/tea'){document.title=(_p==='/art'?'✏️ ':'🍵 ')+document.title;}}</script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#000">
@@ -42,17 +41,18 @@
     <meta property="profile:gender" content="male">
     <meta property="profile:username" content="perret.eric">
     <title>Building the Future: Eric Perret&#8217;s Portfolio</title>
+    <script>{const _p=location.pathname;if(_p==='/art'||_p==='/photos'||_p==='/tea'){document.querySelector('link[rel="canonical"]').href='https://www.ericperret.org'+_p;}if(_p==='/art'||_p==='/tea'){document.title=(_p==='/art'?'✏️ ':'🍵 ')+document.title;}}</script>
     <script type="module" src="script-of-awesomeness.js"></script>
 </head>
 
 <body>
     <div class="carousel-wrapper">
-        <div class="carousel-container" data-carousel-index="1">
+        <div class="carousel-container is-entering" data-carousel-index="1">
             <!-- Leading buffer: fills the 5vw left-edge peek before the active slide. -->
             <div class="carousel-slide" id="slide-7-buffer">
                 <picture>
                     <source type="image/avif" srcset="img/bg7.avif" />
-                    <img alt="" src="img/bg7.avif" width="1927" height="1446" decoding="async" />
+                    <img alt="" src="img/bg7.avif" width="1927" height="1446" fetchpriority="high" />git diff
                 </picture>
             </div>
 
@@ -152,14 +152,14 @@
                     <li class="wordpress">
                         <div>
                             <a href="https://developer.salesforce.com/search#q=%22eric%20perret%22&amp;f:@commonsource=[Salesforce%20Developers%20Blog]">
-                                <!-- htmlmin:ignore --><svg aria-labelledby="simpleicons-wordpress-icon" width="25" height="25" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title id="simpleicons-wordpress-icon">WordPress</title><circle cx="12" cy="12" r="12" fill="var(--nav-text-color)"/><path d="M21 7a11 11 0 0 1-4 14l4-9a10 10 0 0 0 0-5m-8 0h2V6H9v1h1l2 4-3 8L5 7h2V6H3a11 11 0 0 1 16-2l-2 2 1 2 1 3-1 4-1 4-4-12zm-1 16l-3-1 3-9 4 9-4 1M1 12l1-4 5 14c-3-2-6-6-6-10" fill="#21759b"/></svg><!-- htmlmin:ignore -->
+                                <!-- htmlmin:ignore --><svg aria-labelledby="simpleicons-wordpress-icon" width="25" height="25" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title id="simpleicons-wordpress-icon">WordPress</title><circle cx="12" cy="12" r="12"/><path d="M21 7a11 11 0 0 1-4 14l4-9a10 10 0 0 0 0-5m-8 0h2V6H9v1h1l2 4-3 8L5 7h2V6H3a11 11 0 0 1 16-2l-2 2 1 2 1 3-1 4-1 4-4-12zm-1 16l-3-1 3-9 4 9-4 1M1 12l1-4 5 14c-3-2-6-6-6-10"/></svg><!-- htmlmin:ignore -->
                             </a>
                         </div>
                     </li>
-                    <li class="navLink"><a href="mailto:contact@ericperret.org">Contact&nbsp;Me</a></li>
+                    <li class="navLink"><a href="mailto:contact@ericperret.org">Contact</a></li>
                     <li class="navLink"><a href="resume/">Resume</a></li>
-                    <li class="navLink"><a href="https://github.com/eperret">Work Git</a></li>
-                    <li class="navLink"><a href="https://github.com/humaknlght">Personal Git</a></li>
+                    <li class="navLink"><a href="https://github.com/eperret">Work&nbsp;Git</a></li>
+                    <li class="navLink"><a href="https://github.com/humaknlght">Personal&nbsp;Git</a></li>
                     <li class="navLink"><a href="/photos" class="photos">Photos</a></li>
                     <li class="navLink"><a href="/art" class="art">Art</a></li>
                     <li class="navLink"><a href="/tea" class="tea">Tea</a></li>
