@@ -54,11 +54,11 @@ Header set Cache-Control "public,max-age=31536000"
 </FilesMatch>
 
 <FilesMatch "\.html">
-Header always set Link "<https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@900&family=Inter:wght@400;700&family=Playfair+Display:wght@900&display=swap>;as=style;rel=preload;fetchpriority=high,<https://fonts.gstatic.com>;rel=preconnect;crossorigin,</img/bg0.avif?v=cDOk2pqo9Bsbqaf17vLwyw>;as=image;rel=preload;fetchpriority=high,</img/bg1.webp?v=gmEaQ238fBlAEWY_brTtWA>;as=image;rel=preload,</img/bg7.avif?v=ULgd5PnVlwclM7zFybFM8w>;as=image;rel=preload,</unicorns-and-rainbows.css?v=Soo_efzj7lrEdSmHlpslYQ>;rel=preload;as=style,</script-of-awesomeness.js?v=orqU0pDhd6XvfnW0HA27ew>;rel=modulepreload,</books/library.json?v=nrdP-0hgnHTr9qkJ9mxlKw>;rel=preload;as=fetch;crossorigin,<https://www.googletagmanager.com>;rel=preconnect" "expr=%{THE_REQUEST} =~ m#^GET /(index\.html|art/?|tea/?|photos/?)? HTTP#"
-Header always append Link "</art/art.css?v=fycA8Odzvmm__C-deVYZ8g>;rel=preload;as=style,</art/art.js?v=mA9fIQXRFJghMhyH_Eve2A>;rel=modulepreload,</art/art.html?v=uvIdnOgoujBFUAG_7PDJPg>;rel=preload;as=fetch;crossorigin" "expr=%{THE_REQUEST} =~ m#^GET /art/? HTTP#"
-Header always append Link "</art/art.css?v=fycA8Odzvmm__C-deVYZ8g>;rel=prefetch,</art/art.js?v=mA9fIQXRFJghMhyH_Eve2A>;rel=prefetch,</art/art.html?v=uvIdnOgoujBFUAG_7PDJPg>;rel=prefetch" "expr=%{THE_REQUEST} =~ m#^GET /(index\.html|art/?|tea/?|photos/?)? HTTP# && %{THE_REQUEST} !~ m#^GET /art/? HTTP#"
-Header always append Link "</tea/tea.css?v=mPQD6FiKhdRQ83dBqP7Avg>;rel=preload;as=style,</tea/tea.js?v=NrMFpDUw3qDCz07Sx5olkQ>;rel=modulepreload,</tea/tea.html?v=43S5lBrkLvtsLK57oGgb-w>;rel=preload;as=fetch;crossorigin" "expr=%{THE_REQUEST} =~ m#^GET /tea/? HTTP#"
-Header always append Link "</tea/tea.css?v=mPQD6FiKhdRQ83dBqP7Avg>;rel=prefetch,</tea/tea.js?v=NrMFpDUw3qDCz07Sx5olkQ>;rel=prefetch,</tea/tea.html?v=43S5lBrkLvtsLK57oGgb-w>;rel=prefetch" "expr=%{THE_REQUEST} =~ m#^GET /(index\.html|art/?|tea/?|photos/?)? HTTP# && %{THE_REQUEST} !~ m#^GET /tea/? HTTP#"
+Header always set Link "<https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@900&family=Inter:wght@400;700&family=Playfair+Display:wght@900&display=swap>;as=style;rel=preload;fetchpriority=high,<https://fonts.gstatic.com>;rel=preconnect;crossorigin,</img/bg0.avif?v=cDOk2pqo9Bsbqaf17vLwyw>;as=image;rel=preload;fetchpriority=high,</img/bg1.webp?v=gmEaQ238fBlAEWY_brTtWA>;as=image;rel=preload,</img/bg7.avif?v=ULgd5PnVlwclM7zFybFM8w>;as=image;rel=preload,</unicorns-and-rainbows.css?v=Ks_noEuMfYbxa40xCzECOQ>;rel=preload;as=style,</script-of-awesomeness.js?v=4w6Fn8PRpukZ6VTWzJTlxA>;rel=modulepreload,</books/library.json?v=P_0sko6AmJN-gAb4pLA3OQ>;rel=prefetch;as=fetch;crossorigin,<https://www.googletagmanager.com>;rel=preconnect" "expr=%{THE_REQUEST} =~ m#^GET /(index\.html|art/?|tea/?|photos/?)? HTTP#"
+Header always append Link "</art/art.css?v=AZyV5NJS4J3OJSzW6OxPdg>;rel=preload;as=style,</art/art.js?v=mA9fIQXRFJghMhyH_Eve2A>;rel=modulepreload,</art/art.html?v=uvIdnOgoujBFUAG_7PDJPg>;rel=preload;as=fetch;crossorigin" "expr=%{THE_REQUEST} =~ m#^GET /art/? HTTP#"
+Header always append Link "</art/art.css?v=AZyV5NJS4J3OJSzW6OxPdg>;rel=prefetch,</art/art.js?v=mA9fIQXRFJghMhyH_Eve2A>;rel=prefetch,</art/art.html?v=uvIdnOgoujBFUAG_7PDJPg>;rel=prefetch" "expr=%{THE_REQUEST} =~ m#^GET /(index\.html|art/?|tea/?|photos/?)? HTTP# && %{THE_REQUEST} !~ m#^GET /art/? HTTP#"
+Header always append Link "</tea/tea.css?v=mPQD6FiKhdRQ83dBqP7Avg>;rel=preload;as=style,</tea/tea.js?v=wTl4u61mSP8o6saHLw87dg>;rel=modulepreload,</tea/tea.html?v=9H6ikD_qQ0blwvcwYkKI2A>;rel=preload;as=fetch;crossorigin" "expr=%{THE_REQUEST} =~ m#^GET /tea/? HTTP#"
+Header always append Link "</tea/tea.css?v=mPQD6FiKhdRQ83dBqP7Avg>;rel=prefetch,</tea/tea.js?v=wTl4u61mSP8o6saHLw87dg>;rel=prefetch,</tea/tea.html?v=9H6ikD_qQ0blwvcwYkKI2A>;rel=prefetch" "expr=%{THE_REQUEST} =~ m#^GET /(index\.html|art/?|tea/?|photos/?)? HTTP# && %{THE_REQUEST} !~ m#^GET /tea/? HTTP#"
 Header always set "Referrer-Policy" "no-referrer"
 Header always set "Cross-Origin-Embedder-Policy" "credentialless"
 Header always set "X-UA-Compatible" "IE=edge"
@@ -70,7 +70,7 @@ Header always set "Strict-Transport-Security" "max-age=31536000"
 ForceType text/html
 Header always set "Cloudflare-CDN-Cache-Control" "public,max-age=2419201"
 Header set Cache-Control "public,max-age=900"
-Header set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+Header set Permissions-Policy "accelerometer=(self), camera=(), geolocation=(), gyroscope=(self), magnetometer=(), microphone=(), payment=(), usb=()"
 
 AddDefaultCharset UTF-8
 </FilesMatch>

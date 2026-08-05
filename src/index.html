@@ -52,7 +52,7 @@
             <div class="carousel-slide" id="slide-7-buffer">
                 <picture>
                     <source type="image/avif" srcset="img/bg7.avif" />
-                    <img alt="" src="img/bg7.avif" width="1927" height="1446" fetchpriority="high" />git diff
+                    <img alt="" src="img/bg7.avif" width="1927" height="1446" fetchpriority="high" />
                 </picture>
             </div>
 
@@ -69,43 +69,43 @@
             <div class="carousel-slide" id="slide-1">
                 <picture>
                     <source type="image/webp" srcset="img/bg1.webp" />
-                    <img alt="" src="img/bg1.webp" width="2985" height="1986" decoding="async" />
+                    <img alt="" src="img/bg1.webp" width="2985" height="1986" />
                 </picture>
             </div>
             <div class="carousel-slide" id="slide-2">
                 <picture>
                     <source type="image/webp" srcset="img/bg2.webp" />
-                    <img alt="" src="img/bg2.webp" width="2296" height="1292" loading="lazy" decoding="async" />
+                    <img alt="" src="img/bg2.webp" width="2296" height="1292" loading="lazy" />
                 </picture>
             </div>
             <div class="carousel-slide" id="slide-3">
                 <picture>
                     <source type="image/webp" srcset="img/bg3.webp" />
-                    <img alt="" src="img/bg3.webp" width="3000" height="1954" loading="lazy" decoding="async" />
+                    <img alt="" src="img/bg3.webp" width="3000" height="1954" loading="lazy" />
                 </picture>
             </div>
             <div class="carousel-slide" id="slide-4">
                 <picture>
                     <source type="image/webp" srcset="img/bg4.webp" />
-                    <img alt="" src="img/bg4.webp" width="3643" height="2732" loading="lazy" decoding="async" />
+                    <img alt="" src="img/bg4.webp" width="3643" height="2732" loading="lazy" />
                 </picture>
             </div>
             <div class="carousel-slide" id="slide-5">
                 <picture>
                     <source type="image/webp" srcset="img/bg5.webp" />
-                    <img alt="" src="img/bg5.webp" width="3729" height="2097" loading="lazy" decoding="async" />
+                    <img alt="" src="img/bg5.webp" width="3729" height="2097" loading="lazy" />
                 </picture>
             </div>
             <div class="carousel-slide" id="slide-6">
                 <picture>
                     <source type="image/avif" srcset="img/bg6.avif" />
-                    <img alt="" src="img/bg6.avif" width="2024" height="1518" loading="lazy" decoding="async" />
+                    <img alt="" src="img/bg6.avif" width="2024" height="1518" loading="lazy" />
                 </picture>
             </div>
             <div class="carousel-slide" id="slide-7">
                 <picture>
                     <source type="image/avif" srcset="img/bg7.avif" />
-                    <img alt="" src="img/bg7.avif" width="1927" height="1446" loading="lazy" decoding="async" />
+                    <img alt="" src="img/bg7.avif" width="1927" height="1446" loading="lazy" />
                 </picture>
             </div>
 
@@ -113,7 +113,7 @@
             <div class="carousel-slide" id="slide-0">
                 <picture>
                     <source type="image/avif" srcset="img/bg0.avif" />
-                    <img alt="" src="img/bg0.avif" width="1600" height="1064" loading="lazy" decoding="async" />
+                    <img alt="" src="img/bg0.avif" width="1600" height="1064" loading="lazy" />
                 </picture>
             </div>
         </div>
@@ -180,57 +180,65 @@
         </div>
         <header>
             <h1 class="font title" title="⠗⠊⠉ ⠏⠑⠗⠗⠑⠞">
-                <div>Eric<br />Per<wbr />ret</div>
+                <div class="title-text">Eric<br />Per<wbr />ret</div>
+                <button type="button" class="scroll-hint" aria-label="Scroll down">
+                    <span class="scroll-hint-label" aria-hidden="true">Scroll</span>
+                    <!-- htmlmin:ignore --><svg class="scroll-hint-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><!-- htmlmin:ignore -->
+                </button>
             </h1>
         </header>
-        <div class="font content">
+        <div class="content">
             <main>
-                <a href="#" id="me">
-                    <img width="300" height="300" class="me" src="img/ericperret.avif"
-                        srcset="img/ericperret@2x.avif 2x" alt="Portrait of Eric Perret (Me)"
-                        title="Portrait of Eric Perret (Me)" />
-                </a>
-                <p class="tagline">Software&nbsp;Architect, Technical&nbsp;Leader, <a href="/tea" class="tea">Tea</a>&nbsp;Aficionado,
-                    <!-- htmlmin:ignore --><svg aria-labelledby="and-icon" width="25" height="20" id="and" viewBox="0 0 6.6 8.1" xmlns="http://www.w3.org/2000/svg"><title id="and-icon">and</title><path d="M6.6 3.6v.6l-.3.4-.5.3-.5.2-.2 1.2-.6 1q-.4.4-.9.6-.5.2-1.2.2l-1-.1q-.5-.2-.8-.6L0 6.7V5.1l.4-.7q.1-.3.4-.5l.6-.4-.7-.7L.5 2l.1-.7.4-.6q.2-.3.6-.4.3-.2.8-.2l.8.1.5.4.4.4v.9L4 2l-.2.2h-.5L3.1 2l.2-.2V1q0-.2-.2-.3h-.2L2.6.5l-.3.1Q2 .7 2 1l-.1.4-.1.4v.5l.3.5.5.5.6.2-.6.3-.4.6-.3.6v1.2q0 .3.2.5l.4.3.6.1q.9 0 1.3-.5t.5-1.5h-.8q-.7 0-1 .4 0-.7.5-1Q4 4 4.8 4h1.4l.4-.4z" /></svg><!-- htmlmin:ignore -->
-                    Outdoor&nbsp;Enthusiast
-                </p>
-                <p class="start">Hi, I&#8217;m Eric Perret, a tech entrepreneur who loves building awesome software.
-                    Driven by a passion for learning and exploration, I&#8217;m constantly pushing the boundaries of
-                    what&#8217;s possible in the tech industry.</p>
-                <p>For over <time datetime="2000">25 years</time>, I have been building <b>Web Applications</b> in some
-                    fashion or another from <b>UX</b>/<b>Accessibility</b> to <b>full-stack dev</b> to <b>performance
-                        engineering.</b></p>
-                <p>Based in the <a href="https://goo.gl/maps/mPQSeoEmtm12">San Francisco Bay Area</a>.</p>
-                <h2>My innovation philosophy is&hellip;</h2>
-                <ul>
-                    <li>Building incredible solutions that empower users, streamline operations, and are highly performant.</li>
-                    <li>Creating intuitive interfaces and efficient workflows that drive real business results.</li>
-                    <li>Elevating developer experience through proactive insights.</li>
-                </ul>
-                <h2>Lately, I am occupying my time&hellip;</h2>
-                <ul>
-                    <li>Taking nature <a href="https://500px.com/perreteric">photography</a>.</li>
-                    <li>Hiking and exploring the different national, state, and local parks.</li>
-                    <li>Trying out different recipes in the kitchen.</li>
-                </ul>
-                <p class="end">Feel free to drop me a line and
-                    <a href="mailto:contact@ericperret.org?subject=Hi!&amp;body=I%20just%20wanted%20to%20say%20hi%20and%20tell%20you%20how%20awesome%20your%20website%20is.">say
-                        hi
-                    </a>!
-                    <span class="insta-wrapper">
-                        <a href="https://www.instagram.com/p/BWvcFx-B9jW/">
-                            <img width="380" height="380" class="insta-photo" loading="lazy" fetchpriority="low" src="img/bball.avif" alt="Image of the Salesforce event at Oracle Park" />
-                        </a>
-                    </span>
-                </p>
+                <section>
+                    <a href="#" id="me">
+                        <img width="300" height="300" class="me" src="img/ericperret.avif"
+                            srcset="img/ericperret@2x.avif 2x" alt="Portrait of Eric Perret (Me)"
+                            title="Portrait of Eric Perret (Me)" />
+                    </a>
+                    <p class="tagline">Software&nbsp;Architect, Technical&nbsp;Leader, <a href="/tea" class="tea">Tea</a>&nbsp;Aficionado,
+                        <!-- htmlmin:ignore --><svg aria-labelledby="and-icon" width="25" height="20" id="and" viewBox="0 0 6.6 8.1" xmlns="http://www.w3.org/2000/svg"><title id="and-icon">and</title><path d="M6.6 3.6v.6l-.3.4-.5.3-.5.2-.2 1.2-.6 1q-.4.4-.9.6-.5.2-1.2.2l-1-.1q-.5-.2-.8-.6L0 6.7V5.1l.4-.7q.1-.3.4-.5l.6-.4-.7-.7L.5 2l.1-.7.4-.6q.2-.3.6-.4.3-.2.8-.2l.8.1.5.4.4.4v.9L4 2l-.2.2h-.5L3.1 2l.2-.2V1q0-.2-.2-.3h-.2L2.6.5l-.3.1Q2 .7 2 1l-.1.4-.1.4v.5l.3.5.5.5.6.2-.6.3-.4.6-.3.6v1.2q0 .3.2.5l.4.3.6.1q.9 0 1.3-.5t.5-1.5h-.8q-.7 0-1 .4 0-.7.5-1Q4 4 4.8 4h1.4l.4-.4z" /></svg><!-- htmlmin:ignore -->
+                        Outdoor&nbsp;Enthusiast
+                    </p>
+                    <p>Hi, I&#8217;m Eric Perret, a tech entrepreneur who loves building awesome software.
+                        Driven by a passion for learning and exploration, I&#8217;m constantly pushing the boundaries of
+                        what&#8217;s possible in the tech industry.</p>
+                    <p>For over <time datetime="2000">25 years</time>, I have been building <b>Web Applications</b> in some
+                        fashion or another from <b>UX</b>/<b>Accessibility</b> to <b>full-stack dev</b> to <b>performance
+                            engineering.</b></p>
+                    <p>Based in the <a href="https://goo.gl/maps/mPQSeoEmtm12">San Francisco Bay Area</a>.</p>
+                    <h2>My innovation philosophy is&hellip;</h2>
+                    <ul>
+                        <li>Building incredible solutions that empower users, streamline operations, and are highly performant.</li>
+                        <li>Creating intuitive interfaces and efficient workflows that drive real business results.</li>
+                        <li>Elevating developer experience through proactive insights.</li>
+                    </ul>
+                    <h2>Lately, I am occupying my time&hellip;</h2>
+                    <ul>
+                        <li>Taking nature <a href="https://500px.com/perreteric">photography</a>.</li>
+                        <li>Hiking and exploring the different national, state, and local parks.</li>
+                        <li>Trying out different recipes in the kitchen.</li>
+                    </ul>
+                </section>
                 <section id="books">
                     <h2>What I&rsquo;ve listened to&hellip;</h2>
                     <div class="bookGrid" role="list" aria-label="Audible reading list" aria-busy="true"></div>
                 </section>
+                <section>
+                    <p>Feel free to drop me a line and
+                        <a href="mailto:contact@ericperret.org?subject=Hi!&amp;body=I%20just%20wanted%20to%20say%20hi%20and%20tell%20you%20how%20awesome%20your%20website%20is.">say
+                            hi
+                        </a>!
+                    </p>
+                    <div class="insta-wrapper">
+                        <a href="https://www.instagram.com/p/BWvcFx-B9jW/">
+                            <img width="380" height="380" class="insta-photo" loading="lazy" fetchpriority="low" src="img/bball.avif" alt="Image of the Salesforce event at Oracle Park" />
+                        </a>
+                    </div>
+                </section>
             </main>
         </div>
         <footer>
-            <p>This site is a living lab for my work in UX and Performance. Hand-coded in VS Code, hosted on Cloudflare,
+            <p>This site is a living lab for my work in UX and Performance. Hand-coded in VS Code (mostly), hosted on Cloudflare,
                 and typeset in Inter, Playfair Display, &amp; Roboto Condensed. No bloat, just clean code. See the
                 source on <a href="https://github.com/humaknlght/ericperretsinfo">GitHub</a>.</p>
             <hr>

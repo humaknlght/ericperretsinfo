@@ -29,7 +29,7 @@ ul.artContent {
     background: var(--background-color3);
     max-height: min(45vh, 16rem);
     overflow: hidden;
-    width: calc(100% - 1rem)
+    width: 100%;
 }
 
 .artContent > li {

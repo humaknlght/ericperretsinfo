@@ -8,18 +8,20 @@ html {
     --background-color: #ebebeb;
     --background-color2: #fff;
     --background-color3: rgba(255, 255, 255, .7);
+    --background-color4: rgba(255, 255, 255, .4);
     --blend-mode: screen;
     --nav-text-color: #000;
     --content-text-color: #000;
     --secondary-text-color: rgba(0, 0, 0, .6);
     --title-color: #000;
-    --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: 0.4s cubic-bezier(.4, 0, .2, 1);
 }
 
 body {
     color-scheme: light;
     font-family: "Inter";
     font-size: 1.1rem;
+    text-wrap: pretty;
     -webkit-font-smoothing: antialiased
 }
 
@@ -54,24 +56,84 @@ h6 {
 }
 
 .title {
-    width: calc(600px - 1rem);
-    margin: 4rem 6vw 0;
-    padding: 3rem 0;
-    border-radius: 2rem;
-    font-size: min(18rem, 21vw);
+    width: 100%;
+    font-size: 30vw;
     font-optical-sizing: auto;
     font-weight: 900;
     text-transform: uppercase;
     text-align: center;
     color: var(--title-color);
-    line-height: .8;
+    line-height: .76;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
     overflow: hidden;
     background-color: var(--background-color2);
+    border-bottom: 1px solid var(--background-color2);
     mix-blend-mode: var(--blend-mode);
     paint-order: stroke fill;
     font-family: "Roboto Condensed", serif;
-    backdrop-filter: contrast(0.8) blur(3px)
+    backdrop-filter: contrast(0.8);
+    padding: 3rem 0;
+    height: 100dvh;
+    perspective: 900px;
+    perspective-origin: 50% 45%;
+}
+
+/* 3D transform target (h1.title keeps its own entrance/photo transforms). */
+.title-text {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    color: var(--title-color);
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+}
+
+.scroll-hint-label {
+    opacity: 0.75;
+}
+
+.scroll-hint-chevron {
+    display: block;
+    opacity: 0.85;
+}
+
+.scroll-hint:hover .scroll-hint-chevron,
+.scroll-hint:focus-visible .scroll-hint-chevron {
+    opacity: 1;
+}
+
+body.scrolled-past-hero .scroll-hint {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hint {
+        opacity: 0.9;
+    }
+
+    .title-text {
+        transform: none !important;
+    }
 }
 
 .content {
@@ -83,7 +145,7 @@ h6 {
     border-radius: 2rem;
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--background-color4);
 }
 
 .content,
@@ -106,30 +168,17 @@ footer,
 .content h2,
 .content ul,
 .tagline {
-    margin: 0;
     padding: .75rem;
-    background-color: var(--background-color3);
 }
 
 .content ul {
     padding-left: revert;
 }
 
-.content .start {
-    margin-top: 1rem;
-    border-radius: 1rem 1rem 0 0;
-}
-
-.content .end {
-    border-radius: 0 0 1rem 1rem;
-}
-
 .tagline {
     font-variant-caps: small-caps;
     font-family: Helvetica, sans-serif;
     font-size: 1.25rem;
-    margin-bottom: 1rem;
-    border-radius: 1rem;
 }
 
 #and {
@@ -147,12 +196,13 @@ footer,
     text-align: center;
     display: inline-block;
     width: 100%;
-    padding-top: 1rem;
 }
 
 .insta-photo {
-    border-radius: 5px;
-    clip-path: polygon(0% 25%, 50% 25%, 50% 0%, 75% 25%, 100% 25%, 100% 100%, 0% 100%);
+    /* 380×380 path() coords (matches img width/height); polygon() % can't round */
+    clip-path: path(
+        "M 0 105 Q 0 95 12 95 L 178 95 Q 190 95 190 83 L 190 12 Q 190 0 202 8 L 273 85 Q 285 95 297 95 L 368 95 Q 380 95 380 107 L 380 368 Q 380 380 368 380 L 12 380 Q 0 380 0 368 Z"
+    );
 }
 
 .navOpener {
@@ -214,16 +264,6 @@ carousel-wrapper {
     contain: layout paint;
 }
 
-/* Slides more than 2 positions away from the current center are tagged
-   .far by JS. content-visibility: hidden tells the browser to skip their
-   rendering (paint, decode, accessibility tree) entirely until they come
-   back into the near zone. Combined with the dynamic image decode in
-   updateFarClass(), this means the only slides eating per-frame GPU
-   budget during a carousel cycle are the ones the user can actually see. */
-.carousel-slide.far {
-    content-visibility: hidden;
-}
-
 .carousel-slide picture {
     display: block;
     width: 100%;
@@ -240,7 +280,6 @@ carousel-wrapper {
 }
 
 .navHolder {
-    width: 100%;
     min-width: max-content;
     position: fixed;
     top: 0;
@@ -254,7 +293,6 @@ carousel-wrapper {
     padding: 4px 1rem 2px;
     display: flex;
     align-items: center;
-    position: absolute;
 }
 
 .icons > ul {
@@ -503,9 +541,20 @@ footer {
 
     /* Entrance animations - ONLY on initial load when the tag <body> is neutral */
     body:not(.hide):not(.show) .navOpener,
-    body:not(.hide):not(.show) .navHolder {
+    body:not(.hide):not(.show) .title {
         /* `1.3` was parsed as iteration-count → animation ran more than once */
-        animation: .5s ease-out 1.3s 1 slideInFromLeft backwards;
+        animation: 1s ease-out 1.3s 1 slideInFromLeft backwards;
+        animation-play-state: paused;
+    }
+
+    body:not(.hide):not(.show) .navHolder {
+        animation: .5s ease-out 2.3s 1 slideInFromLeft backwards;
+        animation-play-state: paused;
+    }
+
+    body.entrance-started:not(.hide):not(.show) .navOpener,
+    body.entrance-started:not(.hide):not(.show) .navHolder {
+        animation-play-state: running;
     }
 
     .navOpener,
@@ -556,7 +605,7 @@ footer {
     /* Depth via translateZ; blur radius animates on the track for focus pull. */
     @keyframes carousel-container-enter {
         0% {
-            transform: translate3d(var(--carousel-offset), 0, -375vmin) scale(0.2);
+            transform: translate3d(var(--carousel-offset), 0, -375vmin) scale(0.2) rotate(90deg);
             filter: blur(28px);
         }
         100% {
@@ -565,17 +614,52 @@ footer {
         }
     }
 
-    body:not(.hide):not(.show) .carousel-container {
+    body:not(.hide):not(.show) .carousel-container.is-entering {
         animation: carousel-container-enter 2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+        animation-play-state: paused;
+        transform-origin: calc(50vw - var(--carousel-offset)) center;
+        will-change: transform, filter;
         isolation: isolate;
     }
 
-    .carousel-container.is-entering {
-        will-change: transform, filter;
+    body.entrance-started:not(.hide):not(.show) .carousel-container.is-entering {
+        animation-play-state: running;
     }
 
-    body:not(.hide):not(.show) .title {
-        animation: 1s ease-out 1.8s 1 slideInFromLeft backwards;
+    body.entrance-started:not(.hide):not(.show) .title {
+        animation-play-state: running;
+    }
+
+    body:not(.hide):not(.show) .scroll-hint {
+        animation:
+            .5s ease-out 2.8s 1 scroll-hint-in backwards,
+            1.6s ease-in-out 3.3s infinite scroll-hint-bounce;
+        animation-play-state: paused;
+    }
+
+    body.entrance-started:not(.hide):not(.show) .scroll-hint {
+        animation-play-state: running;
+    }
+
+    body.show .scroll-hint,
+    body:not(.hide):not(.show):not(.entrance-started) .scroll-hint {
+        opacity: 0.9;
+        animation: 1.6s ease-in-out infinite scroll-hint-bounce;
+    }
+
+    @keyframes scroll-hint-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes scroll-hint-bounce {
+        0%, 100% {
+            transform: translateX(-50%) translateY(0);
+        }
+        50% {
+            transform: translateX(-50%) translateY(6px);
+        }
     }
 
     .show .title {
@@ -585,6 +669,11 @@ footer {
 
     body:not(.hide):not(.show) .content {
         animation: .5s ease-out 2.8s 1 slideInFromLeft backwards;
+        animation-play-state: paused;
+    }
+
+    body.entrance-started:not(.hide):not(.show) .content {
+        animation-play-state: running;
     }
 
     .show .content {
@@ -600,14 +689,6 @@ footer {
 
     .body {
         margin: auto
-    }
-
-    .title {
-        padding: 0
-    }
-
-    .title > div {
-        margin-top: 0;
     }
 
     .content {
@@ -627,7 +708,7 @@ footer {
 @media (max-width: 715px) {
     .navOpener {
         display: unset;
-        background: var(--background-color);
+        background: var(--background-color2);
         position: fixed;
         top: 0;
         z-index: 2;
@@ -639,6 +720,7 @@ footer {
         margin: 0 1.5rem;
         border: 0;
         background: transparent;
+        height: 2.75rem;
     }
 
     .navOpener > button > .bar1,
@@ -708,8 +790,6 @@ footer {
         padding-right: 1rem;
     }
 
-    .title,
-    .title > div,
     .content,
     footer {
         margin-left: .5rem;
@@ -717,7 +797,6 @@ footer {
     }
 
     .content,
-    .title,
     .icons.tile,
     .me,
     footer {
@@ -725,23 +804,18 @@ footer {
     }
 
     .title {
-        margin-top: 3.5rem;
+        margin-top: 2.75rem;
+        height: calc(100dvh - 2.75rem);
     }
 
     footer {
         padding: 1rem;
-        width: calc(100% - 3rem);
     }
 
     .content,
     .content > main,
     footer {
         border-radius: 0;
-    }
-
-    .title > div {
-        font-size: 4rem;
-        width: unset;
     }
 
     .insta-photo {
@@ -753,27 +827,32 @@ footer {
     }
 }
 @media (max-width: 600px) {
-    .content, .title, footer {
-        width: calc(100% - 2rem);
-    }
-}
-
-@media (max-width: 460px) {
     .title {
-        font-size: 3rem;
-        padding-bottom: .5rem;
+        font-size: 48vw;
+        padding: 0;
     }
 
-    .title,
     .content,
     footer {
         width: 100%;
         margin-left: 0;
         margin-right: 0;
     }
+}
 
-    .title > div {
-        margin-bottom: -.6rem
+@media (orientation: portrait) {
+    .title {
+        writing-mode: sideways-lr;
+        text-orientation: mixed;
+    }
+}
+
+@media (max-width: 460px) {
+    .content,
+    footer {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
     }
 
     .content > main {
@@ -797,7 +876,6 @@ footer {
 
     footer {
         font-size: .75rem;
-        width: calc(100% - 2rem);
     }
 }
 
@@ -815,12 +893,10 @@ footer {
 }
 
 /* ---- Books Section ---- */
-#books {
-    margin-top: 1rem;
-}
-
 #books > h2 {
     border-radius: 1rem 1rem 0 0;
+    border: 1px solid var(--secondary-text-color);
+    border-bottom: none;
 }
 
 .bookGrid {
@@ -828,8 +904,9 @@ footer {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: .75rem;
     padding: .75rem;
-    background-color: var(--background-color3);
-    border-radius: 0 0 1rem 1rem;
+    border-radius: 0 0 1rem;
+    border: 1px solid var(--secondary-text-color);
+    border-top: none;
 }
 
 .bookCard {
@@ -898,17 +975,18 @@ footer {
 
 .bookShowMore {
     display: block;
-    margin: .5rem 0 0;
     padding: .4rem .9rem;
     background: var(--background-color3);
-    border: none;
-    border-radius: 2rem;
+    border-radius: 0 0 1rem 1rem;
     color: var(--nav-text-color);
     font-family: inherit;
     font-size: .9rem;
     font-variant: small-caps;
     cursor: pointer;
     transition: background-color var(--transition);
+    border-radius: 0 0 1rem 1rem;
+    border: 1px solid var(--secondary-text-color);
+    border-top: none;
 }
 
 .bookShowMore:hover {
@@ -925,6 +1003,7 @@ html:has(#dark-mode-toggle:checked) {
     --background-color: #222;
     --background-color2: #000;
     --background-color3: rgba(0, 0, 0, .8);
+    --background-color4: rgba(0, 0, 0, .6);
     --blend-mode: multiply;
     --nav-text-color: rgba(144, 202, 249, .87);
     --content-text-color: rgba(255, 255, 255, .87);
